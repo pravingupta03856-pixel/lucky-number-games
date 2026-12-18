@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Number Game</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #10002b, #240046, #3c096c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.game {
+    width: 90%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+}
+
+.icon {
+    font-size: 55px;
+}
+
+h1 {
+    color: #e0aaff;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #ddd;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 25px 0;
+}
+
+.stat {
+    background: rgba(255,255,255,0.1);
+    padding: 13px;
+    border-radius: 12px;
+    width: 45%;
+}
+
+.stat strong {
+    display: block;
+    color: #c77dff;
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px solid #9d4edd;
+    background: #18002e;
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #9d4edd, #e0aaff);
+    color: #18002e;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+#message {
+    margin-top: 22px;
+    min-height: 28px;
+    font-weight: bold;
+    color: #e0aaff;
+}
+
+#restart {
+    display: none;
+    background: #00d4ff;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #bbb;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <div class="icon">🎮</div>
+
+    <h1>Lucky Number</h1>
+    <p>Guess the secret number between 1 and 50!</p>
+
+    <div class="stats">
+        <div class="stat">
+            Attempts
+            <strong id="attempts">0</strong>
+        </div>
+
+        <div class="stat">
+            Range
+            <strong>1 - 50</strong>
+        </div>
+    </div>
+
+    <input
+        type="number"
+        id="guess"
+        placeholder="Enter your number"
+        min="1"
+        max="50"
+    >
+
+    <button onclick="checkGuess()">GUESS NOW 🚀</button>
+
+    <div id="message">Let's start the game!</div>
+
+    <button id="restart" onclick="newGame()">
+        PLAY AGAIN 🔄
+    </button>
+
+    <div class="footer">
+        Made with ❤️ | Lucky Number Game
+    </div>
+
+</div>
+
+<script>
+
+let luckyNumber;
+let attempts;
+let gameOver;
+
+function newGame() {
+    luckyNumber = Math.floor(Math.random() * 50) + 1;
+    attempts = 0;
+    gameOver = false;
+
+    document.getElementById("attempts").innerText = 0;
+    document.getElementById("guess").value = "";
+    document.getElementById("message").innerText =
+        "Let's start the game!";
+    document.getElementById("restart").style.display = "none";
+    document.getElementById("guess").disabled = false;
+}
+
+function checkGuess() {
+
+    if (gameOver) return;
+
+    let userNumber = Number(
+        document.getElementById("guess").value
+    );
+
+    if (!Number.isInteger(userNumber) ||
+        userNumber < 1 || userNumber > 50) {
+
+        document.getElementById("message").innerText =
+            "⚠️ Enter a number between 1 and 50!";
+        return;
+    }
+
+    attempts++;
+
+    document.getElementById("attempts").innerText = attempts;
+
+    if (userNumber === luckyNumber) {
+
+        document.getElementById("message").innerText =
+            "🎉 Congratulations! You Won!";
+
+        gameOver = true;
+        document.getElementById("restart").style.display = "block";
+        document.getElementById("guess").disabled = true;
+
+    } else if (userNumber < luckyNumber) {
+
+        document.getElementById("message").innerText =
+            "📉 Too Low! Try Again!";
+
+    } else {
+
+        document.getElementById("message").innerText =
+            "📈 Too High! Try Again!";
+    }
+}
+
+document.getElementById("guess").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkGuess();
+    }
+});
+
+newGame();
+
+</script>
+
+</body>
+</html>
